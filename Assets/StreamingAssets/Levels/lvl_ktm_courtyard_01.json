@@ -1,0 +1,139 @@
+{
+  "level_id": "lvl_ktm_courtyard_01",
+  "name": {
+    "en": "Patan Courtyard Morning",
+    "ne": "पाटन चोकको बिहानी"
+  },
+  "region": "KATHMANDU_TOLE",
+  "time_of_day": "MORNING_GOLD",
+  "supported_modes": [
+    "SINGLE_PLAYER",
+    "MULTIPLAYER_1V4"
+  ],
+  "round_duration_sec": 180,
+  "countdown_duration_sec": 15,
+  "dhap_base": {
+    "position": { "x": 0.0, "y": -14.0 },
+    "interaction_radius": 2.2,
+    "asset_id": "prop_peepal_chautari_01"
+  },
+  "spawn_points": {
+    "seeker": { "x": 0.0, "y": -12.5 },
+    "hiders": [
+      { "x": -11.0, "y": 4.0 },
+      { "x": 11.0, "y": 4.0 },
+      { "x": -8.0, "y": 12.0 },
+      { "x": 8.0, "y": 12.0 }
+    ]
+  },
+  "hiding_spots": [
+    {
+      "spot_id": "spot_gagri_west",
+      "type": "GAGRI_POT",
+      "position": { "x": -10.5, "y": -4.0 },
+      "capacity": 1,
+      "concealment_rating": 0.92,
+      "allows_peek": true
+    },
+    {
+      "spot_id": "spot_doko_east",
+      "type": "DOKO_BASKET",
+      "position": { "x": 10.5, "y": -3.5 },
+      "capacity": 1,
+      "concealment_rating": 0.88,
+      "allows_peek": true
+    },
+    {
+      "spot_id": "spot_laundry_center",
+      "type": "LAUNDRY_LINE",
+      "position": { "x": -2.0, "y": 1.5 },
+      "capacity": 2,
+      "concealment_rating": 0.72,
+      "allows_peek": true
+    },
+    {
+      "spot_id": "spot_bush_nw",
+      "type": "CHAUTARI_BUSH",
+      "position": { "x": -11.5, "y": 8.5 },
+      "capacity": 2,
+      "concealment_rating": 0.80,
+      "allows_peek": true
+    },
+    {
+      "spot_id": "spot_wood_ne",
+      "type": "WOOD_STACK",
+      "position": { "x": 11.5, "y": 8.0 },
+      "capacity": 1,
+      "concealment_rating": 0.85,
+      "allows_peek": false
+    },
+    {
+      "spot_id": "spot_pillar_north",
+      "type": "TEMPLE_PILLAR",
+      "position": { "x": 0.5, "y": 11.0 },
+      "capacity": 1,
+      "concealment_rating": 0.68,
+      "allows_peek": true
+    },
+    {
+      "spot_id": "spot_gagri_mid_east",
+      "type": "GAGRI_POT",
+      "position": { "x": 5.0, "y": -6.0 },
+      "capacity": 1,
+      "concealment_rating": 0.90,
+      "allows_peek": true
+    }
+  ],
+  "hazards_and_interactables": [
+    {
+      "entity_id": "haz_leaves_shortcut_west",
+      "type": "DRY_LEAVES",
+      "position": { "x": -6.0, "y": -5.0 },
+      "noise_radius": 8.0,
+      "cooldown_sec": 3.0
+    },
+    {
+      "entity_id": "haz_dog_alley_east",
+      "type": "STRAY_DOG",
+      "position": { "x": 6.5, "y": 3.0 },
+      "noise_radius": 11.0,
+      "cooldown_sec": 12.0
+    },
+    {
+      "entity_id": "haz_pebbles_center",
+      "type": "PEBBLE_PILE",
+      "position": { "x": 0.0, "y": 5.5 },
+      "noise_radius": 10.0,
+      "cooldown_sec": 8.0
+    }
+  ],
+  "star_objectives": [
+    {
+      "star_index": 1,
+      "condition_type": "WIN_MATCH",
+      "target_value": 1,
+      "description": {
+        "en": "Win the round in Patan Courtyard",
+        "ne": "पाटन चोकमा खेल जित्नुहोस्"
+      }
+    },
+    {
+      "star_index": 2,
+      "condition_type": "NO_SPRINT",
+      "target_value": 1,
+      "description": {
+        "en": "Win without sprinting once",
+        "ne": "एक पटक पनि नदौडी जित्नुहोस्"
+      }
+    },
+    {
+      "star_index": 3,
+      "condition_type": "TAG_DHAP_WIN",
+      "target_value": 90,
+      "description": {
+        "en": "Tag Dhap for an instant win under 90s",
+        "ne": "९० सेकेन्डभित्र धाप छोएर तुरुन्त जित्नुहोस्"
+      }
+    }
+  ]
+}

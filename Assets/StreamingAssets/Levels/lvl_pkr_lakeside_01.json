@@ -1,0 +1,139 @@
+{
+  "level_id": "lvl_pkr_lakeside_01",
+  "name": {
+    "en": "Phewa Lakeside Dusk",
+    "ne": "फेवा लेकसाइडको साँझ"
+  },
+  "region": "POKHARA_LAKESIDE",
+  "time_of_day": "DUSK_LANTERN",
+  "supported_modes": [
+    "SINGLE_PLAYER",
+    "MULTIPLAYER_1V4"
+  ],
+  "round_duration_sec": 180,
+  "countdown_duration_sec": 15,
+  "dhap_base": {
+    "position": { "x": -14.0, "y": 0.0 },
+    "interaction_radius": 2.2,
+    "asset_id": "prop_painted_ghat_pillar_01"
+  },
+  "spawn_points": {
+    "seeker": { "x": -12.2, "y": 0.0 },
+    "hiders": [
+      { "x": 4.0, "y": -10.0 },
+      { "x": 4.0, "y": 10.0 },
+      { "x": 12.0, "y": -6.0 },
+      { "x": 12.0, "y": 6.0 }
+    ]
+  },
+  "hiding_spots": [
+    {
+      "spot_id": "spot_pkr_bush_south",
+      "type": "CHAUTARI_BUSH",
+      "position": { "x": -5.0, "y": -9.5 },
+      "capacity": 2,
+      "concealment_rating": 0.82,
+      "allows_peek": true
+    },
+    {
+      "spot_id": "spot_pkr_gagri_north",
+      "type": "GAGRI_POT",
+      "position": { "x": -4.5, "y": 9.0 },
+      "capacity": 1,
+      "concealment_rating": 0.94,
+      "allows_peek": true
+    },
+    {
+      "spot_id": "spot_pkr_doko_dock",
+      "type": "DOKO_BASKET",
+      "position": { "x": 2.0, "y": -1.5 },
+      "capacity": 1,
+      "concealment_rating": 0.88,
+      "allows_peek": true
+    },
+    {
+      "spot_id": "spot_pkr_laundry_inn",
+      "type": "LAUNDRY_LINE",
+      "position": { "x": 6.0, "y": 5.5 },
+      "capacity": 2,
+      "concealment_rating": 0.70,
+      "allows_peek": true
+    },
+    {
+      "spot_id": "spot_pkr_wood_boatyard",
+      "type": "WOOD_STACK",
+      "position": { "x": 11.0, "y": -2.0 },
+      "capacity": 1,
+      "concealment_rating": 0.86,
+      "allows_peek": false
+    },
+    {
+      "spot_id": "spot_pkr_pillar_pier",
+      "type": "TEMPLE_PILLAR",
+      "position": { "x": 9.5, "y": 9.0 },
+      "capacity": 1,
+      "concealment_rating": 0.65,
+      "allows_peek": true
+    },
+    {
+      "spot_id": "spot_pkr_bush_se",
+      "type": "CHAUTARI_BUSH",
+      "position": { "x": 6.5, "y": -9.5 },
+      "capacity": 2,
+      "concealment_rating": 0.78,
+      "allows_peek": true
+    }
+  ],
+  "hazards_and_interactables": [
+    {
+      "entity_id": "haz_pkr_plank_pier",
+      "type": "CREAKY_PLANK",
+      "position": { "x": -4.0, "y": 0.5 },
+      "noise_radius": 8.0,
+      "cooldown_sec": 3.0
+    },
+    {
+      "entity_id": "haz_pkr_dog_cafe",
+      "type": "STRAY_DOG",
+      "position": { "x": 5.5, "y": -3.5 },
+      "noise_radius": 11.0,
+      "cooldown_sec": 12.0
+    },
+    {
+      "entity_id": "haz_pkr_leaves_path",
+      "type": "DRY_LEAVES",
+      "position": { "x": 2.0, "y": 7.0 },
+      "noise_radius": 8.0,
+      "cooldown_sec": 3.0
+    }
+  ],
+  "star_objectives": [
+    {
+      "star_index": 1,
+      "condition_type": "WIN_MATCH",
+      "target_value": 1,
+      "description": {
+        "en": "Survive or tag Dhap at Phewa Lakeside",
+        "ne": "फेवा लेकसाइडमा जोगिनुहोस् वा धाप छुनुहोस्"
+      }
+    },
+    {
+      "star_index": 2,
+      "condition_type": "FREE_TEAMMATES",
+      "target_value": 2,
+      "description": {
+        "en": "Rescue 2 captured friends at Dhap",
+        "ne": "धापमा समातिएका २ साथीलाई बचाउनुहोस्"
+      }
+    },
+    {
+      "star_index": 3,
+      "condition_type": "TIME_UNDER",
+      "target_value": 120,
+      "description": {
+        "en": "Finish the round in under 120 seconds",
+        "ne": "१२० सेकेन्डभित्र खेल समाप्त गर्नुहोस्"
+      }
+    }
+  ]
+}
