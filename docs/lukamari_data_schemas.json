@@ -1,0 +1,341 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Lukamari Game Data Master Schema & Sample Data",
+  "version": "1.0.0",
+  "schemas": {
+    "LevelConfig": {
+      "description": "Defines single-player and multiplayer map layouts, spawn points, hiding spots, environmental hazards, and AI behavior.",
+      "properties": {
+        "level_id": "string (e.g., 'lvl_ktm_courtyard_01')",
+        "name": {
+          "en": "string",
+          "ne": "string"
+        },
+        "region": "enum ['KATHMANDU_TOLE', 'POKHARA_LAKESIDE', 'MUSTANG_VILLAGE', 'CHITWAN_EDGE']",
+        "time_of_day": "enum ['MORNING_GOLD', 'AFTERNOON_BRIGHT', 'DUSK_LANTERN', 'NIGHT_MOON']",
+        "supported_modes": [
+          "SINGLE_PLAYER",
+          "MULTIPLAYER_1V4"
+        ],
+        "round_duration_sec": "integer (default: 180)",
+        "countdown_duration_sec": "integer (default: 15)",
+        "dhap_base": {
+          "position": {
+            "x": "float",
+            "y": "float"
+          },
+          "interaction_radius": "float",
+          "asset_id": "string"
+        },
+        "spawn_points": {
+          "seeker": {
+            "x": "float",
+            "y": "float"
+          },
+          "hiders": [
+            {
+              "x": "float",
+              "y": "float"
+            }
+          ]
+        },
+        "hiding_spots": [
+          {
+            "spot_id": "string",
+            "type": "enum ['GAGRI_POT', 'DOKO_BASKET', 'LAUNDRY_LINE', 'CHAUTARI_BUSH', 'WOOD_STACK', 'TEMPLE_PILLAR']",
+            "position": {
+              "x": "float",
+              "y": "float"
+            },
+            "capacity": "integer",
+            "concealment_rating": "float (0.0 to 1.0)",
+            "allows_peek": "boolean"
+          }
+        ],
+        "hazards_and_interactables": [
+          {
+            "entity_id": "string",
+            "type": "enum ['DRY_LEAVES', 'CHICKEN_FLOCK', 'STRAY_DOG', 'PEBBLE_PILE', 'CREAKY_PLANK']",
+            "position": {
+              "x": "float",
+              "y": "float"
+            },
+            "noise_radius": "float",
+            "cooldown_sec": "float"
+          }
+        ],
+        "star_objectives": [
+          {
+            "star_index": "integer (1-3)",
+            "condition_type": "enum ['WIN_MATCH', 'NO_SPRINT', 'FREE_TEAMMATES', 'TIME_UNDER', 'TAG_DHAP_WIN']",
+            "target_value": "integer",
+            "description": {
+              "en": "string",
+              "ne": "string"
+            }
+          }
+        ]
+      }
+    },
+    "CharacterAndCosmetic": {
+      "description": "Playable kids, AI archetypes, and cultural cosmetic items.",
+      "properties": {
+        "item_id": "string",
+        "category": "enum ['CHARACTER', 'HEADWEAR', 'OUTFIT', 'DISGUISE_PROP', 'DHAP_EMOTE']",
+        "name": {
+          "en": "string",
+          "ne": "string"
+        },
+        "rarity": "enum ['COMMON', 'RARE', 'EPIC', 'FESTIVAL_LIMITED']",
+        "unlock_type": "enum ['DEFAULT', 'COINS', 'GEMS', 'LEVEL_STARS', 'EVENT']",
+        "price": "integer",
+        "stat_modifiers": {
+          "move_speed_mult": "float (default: 1.0)",
+          "noise_radius_mult": "float (default: 1.0)",
+          "hide_speed_mult": "float (default: 1.0)"
+        },
+        "prefab_asset": "string"
+      }
+    },
+    "PlayerProfile": {
+      "description": "Persistent player save data synced between local storage and cloud backend.",
+      "properties": {
+        "player_id": "string (UUID)",
+        "display_name": "string",
+        "level": "integer",
+        "xp": "integer",
+        "currencies": {
+          "mohar_coins": "integer",
+          "asharfi_gems": "integer"
+        },
+        "stats": {
+          "matches_played": "integer",
+          "hider_wins": "integer",
+          "seeker_wins": "integer",
+          "dhap_tags": "integer",
+          "teammates_rescued": "integer"
+        },
+        "level_progress": [
+          {
+            "level_id": "string",
+            "unlocked": "boolean",
+            "stars_earned": "integer (0-3)",
+            "best_time_sec": "integer"
+          }
+        ],
+        "equipped_loadout": {
+          "character_id": "string",
+          "headwear_id": "string",
+          "outfit_id": "string",
+          "disguise_prop_id": "string",
+          "dhap_emote_id": "string"
+        },
+        "unlocked_item_ids": [
+          "string"
+        ],
+        "settings": {
+          "language": "enum ['en', 'ne']",
+          "music_volume": "float",
+          "sfx_volume": "float",
+          "haptics_enabled": "boolean"
+        }
+      }
+    },
+    "MultiplayerMatchState": {
+      "description": "Real-time network state packet for 1v4 online & private room matches.",
+      "properties": {
+        "room_code": "string (4-char alphanumeric)",
+        "match_phase": "enum ['LOBBY', 'COUNTDOWN', 'ACTIVE_HUNT', 'POST_MATCH']",
+        "phase_timer_remaining": "float",
+        "players": [
+          {
+            "session_id": "string",
+            "player_id": "string",
+            "is_bot": "boolean",
+            "role": "enum ['SEEKER', 'HIDER']",
+            "status": "enum ['ACTIVE', 'HIDDEN', 'DISGUISED', 'CAPTURED', 'ESCAPED_DHAP']",
+            "position": {
+              "x": "float",
+              "y": "float"
+            },
+            "facing_angle": "float",
+            "is_sprinting": "boolean",
+            "current_hiding_spot_id": "string | null"
+          }
+        ],
+        "active_noise_events": [
+          {
+            "event_id": "string",
+            "source_type": "enum ['FOOTSTEP_SPRINT', 'PEBBLE', 'DOG_BARK', 'DRY_LEAVES']",
+            "position": {
+              "x": "float",
+              "y": "float"
+            },
+            "radius": "float",
+            "ttl_sec": "float"
+          }
+        ]
+      }
+    }
+  },
+  "sample_data": {
+    "sample_level": {
+      "level_id": "lvl_ktm_courtyard_01",
+      "name": {
+        "en": "Asan Bahal Courtyard",
+        "ne": "असन बहाल चोक"
+      },
+      "region": "KATHMANDU_TOLE",
+      "time_of_day": "DUSK_LANTERN",
+      "supported_modes": [
+        "SINGLE_PLAYER",
+        "MULTIPLAYER_1V4"
+      ],
+      "round_duration_sec": 180,
+      "countdown_duration_sec": 15,
+      "dhap_base": {
+        "position": {
+          "x": 0.0,
+          "y": -14.5
+        },
+        "interaction_radius": 2.2,
+        "asset_id": "prop_chautari_peepal_tree"
+      },
+      "spawn_points": {
+        "seeker": {
+          "x": 0.0,
+          "y": -13.0
+        },
+        "hiders": [
+          {
+            "x": -6.5,
+            "y": 4.0
+          },
+          {
+            "x": 7.0,
+            "y": 3.5
+          },
+          {
+            "x": -10.0,
+            "y": 11.0
+          },
+          {
+            "x": 9.5,
+            "y": 12.0
+          }
+        ]
+      },
+      "hiding_spots": [
+        {
+          "spot_id": "spot_gagri_01",
+          "type": "GAGRI_POT",
+          "position": {
+            "x": -8.2,
+            "y": 2.1
+          },
+          "capacity": 1,
+          "concealment_rating": 0.95,
+          "allows_peek": true
+        },
+        {
+          "spot_id": "spot_laundry_02",
+          "type": "LAUNDRY_LINE",
+          "position": {
+            "x": 4.5,
+            "y": 8.0
+          },
+          "capacity": 2,
+          "concealment_rating": 0.75,
+          "allows_peek": true
+        }
+      ],
+      "hazards_and_interactables": [
+        {
+          "entity_id": "haz_dog_01",
+          "type": "STRAY_DOG",
+          "position": {
+            "x": 2.0,
+            "y": -2.5
+          },
+          "noise_radius": 8.5,
+          "cooldown_sec": 12.0
+        },
+        {
+          "entity_id": "int_pebble_01",
+          "type": "PEBBLE_PILE",
+          "position": {
+            "x": -4.0,
+            "y": 6.5
+          },
+          "noise_radius": 10.0,
+          "cooldown_sec": 8.0
+        }
+      ],
+      "star_objectives": [
+        {
+          "star_index": 1,
+          "condition_type": "WIN_MATCH",
+          "target_value": 1,
+          "description": {
+            "en": "Survive the round or tag the Dhap",
+            "ne": "समय सकिनुअघि लुक्नुहोस् वा धाप छुनुहोस्"
+          }
+        },
+        {
+          "star_index": 2,
+          "condition_type": "NO_SPRINT",
+          "target_value": 1,
+          "description": {
+            "en": "Win without sprinting",
+            "ne": "नदौडीकन खेल जित्नुहोस्"
+          }
+        },
+        {
+          "star_index": 3,
+          "condition_type": "FREE_TEAMMATES",
+          "target_value": 2,
+          "description": {
+            "en": "Tag Dhap to rescue 2 captured friends",
+            "ne": "धाप छोएर २ जना साथीलाई बचाउनुहोस्"
+          }
+        }
+      ]
+    },
+    "sample_cosmetics": [
+      {
+        "item_id": "hat_dhaka_topi_classic",
+        "category": "HEADWEAR",
+        "name": {
+          "en": "Palpali Dhaka Topi",
+          "ne": "पाल्पाली ढाका टोपी"
+        },
+        "rarity": "RARE",
+        "unlock_type": "COINS",
+        "price": 500,
+        "stat_modifiers": {
+          "move_speed_mult": 1.0,
+          "noise_radius_mult": 0.95,
+          "hide_speed_mult": 1.05
+        },
+        "prefab_asset": "cosmetic_hat_dhaka_01"
+      },
+      {
+        "item_id": "prop_doko_disguise",
+        "category": "DISGUISE_PROP",
+        "name": {
+          "en": "Woven Bamboo Doko",
+          "ne": "बाँसको डोको"
+        },
+        "rarity": "COMMON",
+        "unlock_type": "DEFAULT",
+        "price": 0,
+        "stat_modifiers": {
+          "move_speed_mult": 0.85,
+          "noise_radius_mult": 0.8,
+          "hide_speed_mult": 1.15
+        },
+        "prefab_asset": "prop_disguise_doko_01"
+      }
+    ]
+  }
+}
